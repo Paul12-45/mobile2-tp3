@@ -4,3 +4,10 @@ import { sql } from "drizzle-orm/sql/sql";
 // Documentation officielle :
 // https://orm.drizzle.team/docs/sql-schema-declaration#example
 // https://orm.drizzle.team/docs/column-types
+
+export const film = table("film", {
+  id: int().primaryKey().autoincrement(),
+  titre: varchar({ length: 255 }).notNull(),
+  episode: int().notNull(),
+  sortie: date({ mode: "date" }).notNull(),
+})
