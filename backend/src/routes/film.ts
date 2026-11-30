@@ -11,7 +11,7 @@ import { creerFilm, rechercherFilm } from '../controllers/film.ts';
 // vous protéger contre les injections SQL ou XSS
 const filmSchema = z.object({
   titre: z.string().min(1, "Le titre est obligatoire").max(100),
-  episode: z.coerce.number().min(1, "Votre série a au moins 1 épisode").max(1000, "Ta série est trop longue"),
+  episode: z.coerce.number().min(1, "Votre série a au moins 1 épisode").max(1000, "Ta série est trop longue #ONEPIECE"),
   sortie: z.iso.date("Date invalide"),
 }).strict()
 // --- 2. LES ROUTES ---
@@ -21,7 +21,7 @@ const router = Router();
 // Les tokens sont validés par le middleware verifierAuth.ts sur les routes protégées
 
 // Ajout de film
-router.post('/', sanitizeZod({ query: filmSchema }), creerFilm);
+router.post('/', sanitizeZod({ body: filmSchema }), creerFilm);
 
 // Recherche films
 router.get("/", rechercherFilm);
