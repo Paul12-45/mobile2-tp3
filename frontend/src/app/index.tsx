@@ -1,9 +1,21 @@
-import { Text, View, StyleSheet } from "react-native";
+import { Text, View, StyleSheet, FlatList } from "react-native";
 
 export default function Index() {
   return (
     <View style={styles.container}>
-      <Text>Edit src/app/index.tsx to edit this screen.</Text>
+      <FlatList
+        data={voyages}
+        renderItem={({ item }) => (
+          <VoyageItem
+            key={item.id}
+            item={item}
+            onAction={() => rejoindre(item.id)} />
+        )}
+        keyExtractor={(item) => item.id.toString()}
+        refreshControl={
+          <RefreshControl refreshing={isLoading} onRefresh={() => void refetch()} />
+        }
+      />
     </View>
   );
 }
