@@ -4,6 +4,7 @@ import { couleurs } from "@/theme/couleurs"
 import { useMutation, useQuery } from "@tanstack/react-query"
 import FilmItem from "@/component/FilmItem"
 import { Film } from "@/types/interface"
+import apiClient from "@/lib/api-client"
 
 
 export default function Index() {
