@@ -15,7 +15,7 @@ export default function FilmItem({ item }: FilmItemProps) {
         {item.titre}
       </Text>
       <Text style={styles.details}>
-        Prix : {item.episode}
+        Épisode : {item.episode}
       </Text>
       <Text style={styles.details}>
         Date : {dayjs(item.sortie).locale("fr").format("D MMMM YYYY")}
@@ -27,11 +27,11 @@ export default function FilmItem({ item }: FilmItemProps) {
 const styles = StyleSheet.create({
   // Nous créons nos propres Card (comme DaisyUI)
   FilmItem: {
-    backgroundColor: couleurs.background,
+    backgroundColor: couleurs.fond,
     padding: 16,
     marginVertical: 8,
-    color: couleurs.fond,
-    borderRadius: 8
+    borderRadius: 8,
+    width: '100vw'
   },
   titre: {
     fontSize: 18,
