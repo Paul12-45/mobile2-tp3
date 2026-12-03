@@ -1,15 +1,36 @@
-import { Text, View, StyleSheet, FlatList } from "react-native";
+import { Text, View, StyleSheet, FlatList, ActivityIndicator, ScrollView, RefreshControl } from "react-native";
+import { useLocalSearchParams, useRouter } from "expo-router"
+import { couleurs } from "@/app/theme/couleurs"
+import { useMutation, useQuery } from "@tanstack/react-query"
+import FilmItem from "@/app/component/FilmItem"
+import { Film } from "@/types/interface"
+
 
 export default function Index() {
+
+  const { data: films, isLoading, isError, refetch } = useQuery<Film[]>({
+    queryKey: ['films'],
+    queryFn: () => { return apiClient.get(`/films`); },
+  });
+
+  if (isLoading) {
+    return (
+      <View style={{ flex: 1, justifyContent: "center", alignItems: 'center', backgroundColor: couleurs.background }}>
+        <ActivityIndicator size="large" />
+      </View>
+    )
+  }
+
+  console.log(films)
+
   return (
     <View style={styles.container}>
       <FlatList
-        data={voyages}
+        data={films}
         renderItem={({ item }) => (
-          <VoyageItem
+          <FilmItem
             key={item.id}
-            item={item}
-            onAction={() => rejoindre(item.id)} />
+            item={item} />
         )}
         keyExtractor={(item) => item.id.toString()}
         refreshControl={
