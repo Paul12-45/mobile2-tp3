@@ -1,8 +1,8 @@
 import { Text, View, StyleSheet, FlatList, ActivityIndicator, ScrollView, RefreshControl } from "react-native";
 import { useLocalSearchParams, useRouter } from "expo-router"
-import { couleurs } from "@/app/theme/couleurs"
+import { couleurs } from "@/theme/couleurs"
 import { useMutation, useQuery } from "@tanstack/react-query"
-import FilmItem from "@/app/component/FilmItem"
+import FilmItem from "@/component/FilmItem"
 import { Film } from "@/types/interface"
 
 
