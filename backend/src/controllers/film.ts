@@ -34,3 +34,26 @@ export const rechercherFilm = async (req: AuthRequest, res: Response, next: Next
     return res.status(400).json({ erreur })
   }
 }
+
+export const getFilmById = async (req: AuthRequest, res: Response,
+  next: NextFunction) => {
+  try {
+    const filmId = Number(req.params.id);
+    const [filmTrouvee] = await bd
+      .select()
+      .from(film)
+      .where(eq(film.id, filmId))
+      .limit(1);
+    // Vérifier si le film existe
+    if (!filmTrouvee) {
+      return res.status(404).json({
+        error: "Film non trouvé"
+      });
+    }
+    res.status(200).json(filmTrouvee);
+  } catch (error) {
+    res.status(400).json({
+      error: error instanceof Error ? error.message : 'Erreur lors de la récupération'
+    });
+  }
+};

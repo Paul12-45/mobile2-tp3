@@ -3,7 +3,7 @@ import verifierAuth from '../middleware/verifierAuth.ts';
 import { obtenirBonjour } from '../controllers/bonjour.ts';
 import { sanitizeZod } from '../middleware/sanitizeZod.ts';
 import { z } from 'zod';
-import { creerFilm, rechercherFilm } from '../controllers/film.ts';
+import { creerFilm, getFilmById, rechercherFilm } from '../controllers/film.ts';
 
 // --- 1. LES RÉGLES DE VALIDATION DES ROUTES (SÉCURITÉ) ---
 // RÈGLE IMPORTANTE EN SÉCURITÉ - NEVER TRUST USER INPUT
@@ -25,5 +25,10 @@ router.post('/', sanitizeZod({ body: filmSchema }), creerFilm);
 
 // Recherche films
 router.get("/", rechercherFilm);
+
+const idSchema = z.object({
+  id: z.coerce.number().int().positive("ID invalide")
+}).strict();
+router.get("/:id", sanitizeZod({ params: idSchema }), getFilmById);
 
 export default router;
