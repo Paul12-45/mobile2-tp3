@@ -16,7 +16,7 @@ interface FormulaireFilmProps {
   desactiver?: boolean;
 }
 
-export default function FormulaireFilm({ soumettreFormulaire }: FormulaireFilmProps) {
+export default function FormulaireFilm({ mode, soumettreFormulaire, desactiver = false }: FormulaireFilmProps) {
   const [titre, setTitre] = useState<string>('');
   const [episode, setEpisode] = useState<string>('');
   const [sortie, setSortie] = useState<string>('');
@@ -30,12 +30,35 @@ export default function FormulaireFilm({ soumettreFormulaire }: FormulaireFilmPr
       behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
 
       <View style={styles.rowContainer}>
-        <TextInputAvecIcone>
-
-        </TextInputAvecIcone>
+        <TextInputAvecIcone
+          styleConteneur={styles.rowInput}
+          icone='format-title'
+          placeholder='Titre'
+          keyboardType='numeric'
+          value={titre}
+          onChangeText={setTitre}
+        />
+        <TextInputAvecIcone
+          styleConteneur={styles.rowInput}
+          icone='cash'
+          placeholder='Episode'
+          keyboardType='numeric'
+          value={episode}
+          onChangeText={setEpisode}
+        />
+        <DatePickerInput
+          date={sortie}
+          setDate={setSortie}
+        />
       </View>
 
-
+      <TouchableOpacity
+        style={boutonStyles.primaire}
+        onPress={gererOnPress}
+        disabled={desactiver}
+      >
+        <Text style={boutonStyles.primaireTexte}>{desactiver ? 'Envoi...' : mode}</Text>
+      </TouchableOpacity>
     </KeyboardAvoidingView>
   )
 }

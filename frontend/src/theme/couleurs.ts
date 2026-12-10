@@ -35,14 +35,14 @@ export const formulaireStyles = {
 export const boutonStyles = {
   /* Bouton primaire */
   primaire: {
-    backgroundColor: couleurs.primaire,
+    backgroundColor: couleurs.fond,
     padding: 16,
     borderRadius: 10,
     alignItems: 'center',
     marginTop: 24,
   },
   primaireTexte: {
-    color: couleurs.background,
+    color: couleurs.titre,
     fontSize: 16,
     fontWeight: 'bold',
   },

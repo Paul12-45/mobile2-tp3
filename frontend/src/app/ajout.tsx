@@ -15,7 +15,7 @@ export default function Ajout() {
 
   return (
     <View style={styles.container}>
-      {isSuccess && <Text style={styles.messageOK}>Voyage publié avec succès !</Text>}
+      {isSuccess && <Text style={styles.messageOK}>Film ajouté avec succès !</Text>}
       {isError && <Text style={formulaireStyles.messageErreur}>{error.message}</Text>}
       <FormulaireFilm mode='Publier' soumettreFormulaire={ajoutFilm} desactiver={isPending} />
     </View>

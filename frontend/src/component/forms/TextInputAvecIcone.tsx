@@ -10,7 +10,7 @@ interface TextInputAvecIconeProps extends TextInputProps {
 export function TextInputAvecIcone({ icone, style, styleConteneur, ...props }: TextInputAvecIconeProps) {
   return (
     <View style={[styles.conteneur, styleConteneur]}>
-      <MaterialCommunityIcons style={styles.icone} name={icone} size={24} color={couleurs.texteSecondaire} />
+      <MaterialCommunityIcons style={styles.icone} name={icone} size={24} color={couleurs.titre} />
       <TextInput
         style={[styles.input, style]}
         placeholderTextColor={couleurs.texteSecondaire}
