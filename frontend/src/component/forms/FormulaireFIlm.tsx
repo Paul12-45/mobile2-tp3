@@ -1,5 +1,5 @@
 import { TextInputAvecIcone } from '@/component/forms/TextInputAvecIcone';
-import { boutonStyles } from '@/theme/couleurs';
+import { boutonStyles } from '@/theme/boutonStyles';
 import { useState } from 'react';
 import { KeyboardAvoidingView, Platform, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { DatePickerInput } from './DatePickerInput';
@@ -66,7 +66,7 @@ export default function FormulaireFilm({ mode, soumettreFormulaire, desactiver =
 const styles = StyleSheet.create({
   rowContainer: {
     // Par défaut en React Native, les containeurs flex sont en direction 'column' (un en dessous de l'autre).
-    flexDirection: 'row', // flexDirection: 'row' => l'un à côté de l'autre
+    
     // Espace entre les enfants du conteneur (TextInput)
     gap: 12,
   },
