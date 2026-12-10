@@ -29,28 +29,26 @@ export default function FormulaireFilm({ mode, soumettreFormulaire, desactiver =
     <KeyboardAvoidingView
       behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
 
-      <View style={styles.rowContainer}>
-        <TextInputAvecIcone
-          styleConteneur={styles.rowInput}
-          icone='format-title'
-          placeholder='Titre'
-          keyboardType='numeric'
-          value={titre}
-          onChangeText={setTitre}
-        />
-        <TextInputAvecIcone
-          styleConteneur={styles.rowInput}
-          icone='cash'
-          placeholder='Episode'
-          keyboardType='numeric'
-          value={episode}
-          onChangeText={setEpisode}
-        />
-        <DatePickerInput
-          date={sortie}
-          setDate={setSortie}
-        />
-      </View>
+      <TextInputAvecIcone
+        styleConteneur={styles.rowInput}
+        icone='format-title'
+        placeholder='Titre'
+        keyboardType='numeric'
+        value={titre}
+        onChangeText={setTitre}
+      />
+      <TextInputAvecIcone
+        styleConteneur={styles.rowInput}
+        icone='cash'
+        placeholder='Episode'
+        keyboardType='numeric'
+        value={episode}
+        onChangeText={setEpisode}
+      />
+      <DatePickerInput
+        date={sortie}
+        setDate={setSortie}
+      />
 
       <TouchableOpacity
         style={boutonStyles.primaire}
@@ -66,7 +64,7 @@ export default function FormulaireFilm({ mode, soumettreFormulaire, desactiver =
 const styles = StyleSheet.create({
   rowContainer: {
     // Par défaut en React Native, les containeurs flex sont en direction 'column' (un en dessous de l'autre).
-    
+
     // Espace entre les enfants du conteneur (TextInput)
     gap: 12,
   },
